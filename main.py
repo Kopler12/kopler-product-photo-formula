@@ -18,10 +18,22 @@ ENTRY = (
 )
 
 
+SLOT_LABELS = ("BACKGROUND", "LIGHTING", "ANGLE", "LENS", "STYLE")
+
+
+def guard_every_slot_twice(text: str) -> None:
+    # Template and example must each carry all five decisions, so a
+    # half-edited formula fails here instead of shipping lopsided.
+    for label in SLOT_LABELS:
+        if text.count(label) != 2:
+            raise ValueError(f"slot {label} should appear in both halves")
+
+
 # Locking every photographic choice means a seller changes one slot, not the shoot.
 def main() -> None:
     assert 1 <= len(ENTRY) <= 780
     assert len(ENTRY.split()) < 120
+    guard_every_slot_twice(ENTRY)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
